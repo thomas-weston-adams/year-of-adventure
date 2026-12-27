@@ -67,13 +67,13 @@ const activities = [
     ],
   },
   {
-    id: "swim",
-    title: "Mackinac Bridge Swim",
+    id: "epic",
+    title: "Pick my epic",
     effort: 4,
-    summary: "About 4.5 miles across the Straits of Mackinac, July 2027.",
+    summary: "The Mackinac swim sold out in three minutes. So pitch me the big one.",
     body: [
-      "I plan to swim the Mackinac Bridge Swim in 2027: about 4.5 miles across the Straits from Mackinaw City to St. Ignace. The 2026 swim sold out, so I'll register the day it opens.",
-      "Swim it with me, or come along for the trip and cheer from shore. More big events are coming to this list.",
+      "I tried to register for the 2027 Mackinac Bridge Swim, 4.5 miles across the Straits. It sold out in three minutes and I didn't get in. If a spot opens up, I'm going.",
+      "Until then, I need one epic thing before 45. A race, a crossing, a climb, something that takes training and a little nerve. Pitch it, and come do it with me.",
     ],
   },
   {
