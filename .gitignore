@@ -1,0 +1,4 @@
+
+# Personal invite notes stay out of the public repo
+*.invite.json
+invites/

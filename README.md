@@ -50,3 +50,15 @@ Renaming or reordering questions on the Google Form is safe: the IDs don't chang
 - **Dates:** people can pick dates from `startDate` (or `earlierStartDate` when `allowEarlierSubmissions` is `true`) to `endDate`. The form also refuses an end date before the start date.
 - **Traditions:** the "Make it a tradition?" field. Pick "Yes, every year" and the tentative calendar event repeats every year, on the thank-you screen's calendar buttons. The "Put a stake in the ground" section in `index.html` explains why.
 - **Spam:** a hidden `_gotcha` field. Bots fill it in, and the site quietly doesn't send those.
+
+## Personal invite links
+
+Each invite link opens the page with a note at the top, written to that one person. It also fills in their name and, if you like, starts their request for them.
+
+**The note lives inside the link, not on the site.** Everything after `#to=` is the note, compressed. Browsers never send that part to a server, so it isn't stored on GitHub Pages or in this repo. That matters, because the repo is public. To make a link, write the note as a JSON file (see the top of `tools/invite.py`) and run:
+
+```sh
+python3 tools/invite.py ron.invite.json
+```
+
+Keep the note files out of the repo. `.gitignore` already skips `*.invite.json` and `invites/`. A sent link's note can't be changed later. Make a new link instead.
