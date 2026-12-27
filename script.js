@@ -105,6 +105,35 @@ for (const el of document.querySelectorAll("[data-date=start]")) el.textContent 
 for (const el of document.querySelectorAll("[data-date=end]")) el.textContent = longDate(CONFIG.endDate);
 for (const el of document.querySelectorAll("[data-date=earliest]")) el.textContent = longDate(earliest);
 
+// ---- Personal note from an invite link ---------------------------------
+// tools/invite.py makes links like ...#to=<data>: the note, compressed and
+// tucked into the link. The part after # never reaches the server, so the
+// note isn't stored anywhere but the link itself. Shown with textContent
+// only, so a crafted link can't inject anything into the page.
+
+(async () => {
+  const data = new URLSearchParams(location.hash.slice(1)).get("to");
+  if (!data || !("DecompressionStream" in window)) return;
+  try {
+    const b64 = data.replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4)), (c) => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const invite = JSON.parse(await new Response(stream).text());
+
+    $("invite-to").textContent = `${invite.to},`;
+    for (const text of String(invite.note).split(/\n\s*\n/)) {
+      const p = document.createElement("p");
+      p.textContent = text.trim();
+      $("invite-body").append(p);
+    }
+    $("invite").hidden = false;
+    if (invite.to && !$("name").value) $("name").value = invite.to;
+    if (invite.ask && !$("adventure").value) $("adventure").value = invite.ask;
+  } catch {
+    // A broken or cut-off link just shows the regular page.
+  }
+})();
+
 // ---- Countdown to 45 and Instagram links --------------------------------
 
 {
